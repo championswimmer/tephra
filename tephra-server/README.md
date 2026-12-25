@@ -33,6 +33,13 @@ Run `npm run check` (web app and plugin) and `npm run go:check` (gofmt, `go vet`
 Local storage paths default to `./data`, relative to the server process's working
 directory. The Docker profile instead uses absolute paths under `/data`.
 
+## Install on a phone
+
+The web app is an installable PWA. Over HTTPS, open it on your phone and choose **Install app** or
+**Add to Home screen** from the Chrome menu (Android), or **Share → Add to Home Screen** in Safari
+(iOS). It opens in its own window and still needs a connection to the server; nothing is cached
+for offline use.
+
 ## Configuration
 
 | Variable                             | Purpose                                                                                                   | Default                                                                 |
