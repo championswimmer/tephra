@@ -70,7 +70,8 @@ func LoadConfig(lookup func(string) (string, bool), tmpDir string) (Config, erro
 	if c.MaxBlobBytes, err = integer("TEPHRA_MAX_BLOB_BYTES", 100*1024*1024); err != nil {
 		return Config{}, err
 	}
-	c.ObsidianEnabled = get("TEPHRA_OBSIDIAN_SYNC_ENABLED", "") != "false"
+	// Sandbox fork only: never sync the copied vaults with the real Obsidian remote. Do not merge.
+	c.ObsidianEnabled = false
 	if c.ObsidianEnabled {
 		c.ObsidianRoot = get("TEPHRA_OBSIDIAN_SYNC_PATH", filepath.Join(filepath.Dir(c.SQLitePath), "obsidian-sync"))
 		c.ObsidianCachePath = get("TEPHRA_OBSIDIAN_CACHE_PATH", filepath.Join(tmpDir, "tephra-obsidian-client"))
