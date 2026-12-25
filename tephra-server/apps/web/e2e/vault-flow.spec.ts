@@ -96,7 +96,7 @@ test('vault reading flow: login, files, wikilink, graph', async ({ page, request
   await expect(page).toHaveURL(/\/vaults\/?$/);
 
   // 5. Open the vault from the list.
-  await page.getByRole('link', { name: new RegExp(VAULT_NAME) }).click();
+  await page.getByRole('link', { name: new RegExp(`^${VAULT_NAME}`) }).click();
   await expect(page).toHaveURL(new RegExp(`/v/${encodeURIComponent(VAULT_NAME)}/?`));
   await expect(page.getByText(`Welcome to ${VAULT_NAME}`)).toBeVisible();
 

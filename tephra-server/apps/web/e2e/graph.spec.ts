@@ -87,7 +87,7 @@ test('graph pass: local neighbourhood, debug counts, search filter', async ({
   await page.getByLabel('Password').fill(ADMIN_PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
   await expect(page).toHaveURL(/\/vaults\/?$/);
-  await page.getByRole('link', { name: new RegExp(VAULT_NAME) }).click();
+  await page.getByRole('link', { name: new RegExp(`^${VAULT_NAME}`) }).click();
   await expect(page).toHaveURL(new RegExp(`/v/${encodeURIComponent(VAULT_NAME)}/?`));
 
   // The open note carries its local neighbourhood: Home links to Target
